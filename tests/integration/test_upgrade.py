@@ -38,6 +38,8 @@ class TestOpenFGAUpgrade:
             app=self.postgresql_app_name,
             channel="14/stable",
             trust=True,
+            # TODO: remove force=True once postgresql-k8s officially supports Juju 4.0
+            force=True,
         )
 
         juju.deploy(
