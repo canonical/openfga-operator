@@ -68,7 +68,7 @@ def test_build_and_deploy(
     juju.deploy(
         charm=CERTIFICATE_PROVIDER_CHARM,
         app=CERTIFICATE_PROVIDER_APP,
-        channel="latest/stable",
+        channel="1/stable",
         trust=True,
     )
 
