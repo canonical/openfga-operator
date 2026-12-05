@@ -10,6 +10,6 @@ on:
 jobs:
   auto-approve:
     name: Auto-approve and merge pull request
-    uses: canonical/identity-team/.github/workflows/pr-auto-approval.yaml@83e6e76b28b0db96c133c16bbec121cba34a86db # v1.14.3
+    uses: canonical/identity-team/.github/workflows/pr-auto-approval.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     secrets:
       PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
