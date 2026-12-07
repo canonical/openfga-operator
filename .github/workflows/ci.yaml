@@ -8,22 +8,18 @@ on:
      - "main"
      - "release-**"
      - "track/**"
-     paths-ignore:
-     - "terraform/**"
-     - "openspec/**"
    pull_request:
      branches:
      - "*"
-     paths-ignore:
-     - "terraform/**"
-     - "openspec/**"
 
 jobs:
   tests:
     name: CI
-    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
+    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       container-name: "openfga"
       use-charmcraftcache: false
       node-size: large
       juju-channels: '["3.6/stable", "4.0/stable"]'
+      filters: '["**", "!openspec/**", "!terraform/**"]'
+      setup-lxd: true
