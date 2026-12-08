@@ -17,7 +17,7 @@ from tenacity import (
     RetryError,
     Retrying,
     retry_if_exception_type,
-    stop_after_attempt,
+    stop_after_delay,
     wait_exponential,
 )
 
@@ -148,7 +148,7 @@ def remove_integration(
             for attempt in Retrying(
                 retry=retry_if_exception_type(jubilant.CLIError),
                 wait=wait_exponential(multiplier=2, min=1, max=30),
-                stop=stop_after_attempt(10),
+                stop=stop_after_delay(600),
                 reraise=True,
             ):
                 with attempt:
